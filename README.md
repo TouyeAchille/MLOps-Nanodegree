@@ -1,84 +1,81 @@
-# MLOps-Nanodegree
-A Practical MLOps Engineering Program. From data engineering to production ML.
+# MLOps Nanodegree
 
+A practical MLOps learning project, from local experimentation to
+production-oriented machine learning systems.
+
+## Practical labs
+
+| Lab | Topic | Guide |
+| --- | --- | --- |
+| TP1 | Git and GitHub collaboration | [Git and GitHub collaboration lab](.github/labs/git-github-collaboration-lab.md) |
+| TP2 | Reusable project templating | [MLOps project templating lab](.github/labs/mlops-project-templating-lab.md) |
+| Lab 2 | MLOps lifecycle and salary prediction | [MLOps Engineering Lab 2](.github/pratical-labs/ML-Engineering-lab2.md) |
 
 ## Learning objectives
 
-By completing the practicals in order, you will learn to:
+By completing the practical labs, you will learn to:
 
-- organize and collaborate on an MLOps project using Git and GitHub;
-- scaffold reusable Python projects from templates;
-- apply template changes to generated projects and verify the results.
-
-## Practicals
-
-| Practical | Focus | What you will do | Lab guide |
-| --- | --- | --- | --- |
-| TP1 | Git and GitHub collaboration | Create a repository, organize the project, commit changes, work with branches, and open a Pull Request. | [Git/GitHub collaboration lab](.github/labs/git-github-collaboration-lab.md) |
-| TP2 | Reusable project templating | Build and use a Cookiecutter template, render project variables with Jinja2, and manage template updates with Cruft. | [MLOps project templating lab](.github/labs/mlops-project-templating-lab.md) |
-
-Complete the practicals in order. Within TP1, complete these sections in order:
-
-1. Create a GitHub repository.
-2. Clone the repository locally.
-3. Initialize and organize the Python project.
-4. Track and commit changes.
-5. Create and merge branches.
-6. Open a Pull Request and protect the main branch.
-
-For TP2, follow the linked lab from prerequisites through template creation, project generation, Cruft updates, and validation.
+- organize and collaborate on an MLOps repository;
+- scaffold reusable Python projects;
+- prepare and validate ML data;
+- train and compare reproducible models;
+- track experiments and registered models;
+- move notebook code into tested Python modules;
+- separate configuration, code, data, and execution environments.
 
 ## Prerequisites
 
-Before starting the practical, install and configure:
+Install and verify:
 
-- a [GitHub account](https://github.com/signup);
-- [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git);
-- [GitHub CLI](https://cli.github.com/) (`gh`);
-- [Visual Studio Code](https://code.visualstudio.com/);
-- [uv](https://docs.astral.sh/uv/getting-started/installation/) for Python dependencies and environments.
-
-Verify the installations:
+- Git
+- GitHub CLI (`gh`)
+- `uv`
+- Python 3.11 or newer
+- Make
+- Docker
+- Visual Studio Code
 
 ```bash
 git --version
 gh --version
 uv --version
+python3 --version
+make --version
+docker --version
 code --version
 ```
 
-Configure Git before your first commit:
+Configure Git:
 
 ```bash
 git config --global user.name "Your Name"
 git config --global user.email "your.email@example.com"
 ```
 
-## Project structure
+## Local setup
 
-The target structure is a convention for reproducible MLOps work. It separates source code, tests, documentation, automation, notebooks, configuration, and environment-specific settings.
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd MLOps-Nanodegree
+uv sync
+source .venv/bin/activate
+```
+
+Open the repository in Visual Studio Code:
+
+```bash
+code .
+```
+
+## Recommended structure
 
 ```text
 .
-├── .github/
-│   ├── labs/
-│   │   ├── git-github-collaboration-lab.md
-│   │   └── mlops-project-templating-lab.md
-│   └── workflows/
-├── .gitignore
-├── .pre-commit-config.yaml
-├── .python-version
-├── AGENTS.md
-├── Makefile
-├── README.md
-├── pyproject.toml
-├── uv.lock
-├── docs/
-├── env/
-│   ├── dev.env
-│   ├── local.env
-│   ├── preprod.env
-│   └── prod.env
+├── confs/
+│   └── data_catalog.yaml
+├── data/
+│   ├── raw/
+│   └── processed/
 ├── notebooks/
 │   └── experiments.ipynb
 ├── src/
@@ -86,40 +83,48 @@ The target structure is a convention for reproducible MLOps work. It separates s
 │       ├── commons/
 │       ├── io/
 │       └── job/
-├── tasks/
-│   ├── checkers.mk
-│   ├── formatters.mk
-│   ├── helpers.mk
-│   ├── installers.mk
-│   └── inits.mk
-└── tests/
-    ├── e2e_tests/
-    ├── integration_tests/
-    └── unit_tests/
+├── tests/
+│   ├── unit_tests/
+│   ├── integration_tests/
+│   └── e2e_tests/
+└── .github/pratical-labs/
+    └── ML-Engineering-lab2.md
 ```
 
-## Local setup
+## MLOps workflow
 
-Run these commands after cloning the repository:
-
-```bash
-cd salaries_prediction
-uv sync
-git status
+```text
+Raw data
+  -> ingestion
+  -> cleaning
+  -> validation
+  -> train/test split
+  -> versioned data artifact
+  -> model training
+  -> experiment tracking
+  -> model registration
+  -> deployment
+  -> monitoring
 ```
 
-Keep the working tree clean whenever a practical step is completed. Review changes with `git diff`, stage intentional files with `git add`, and explain the resulting snapshot with `git commit`.
+## Core conventions
+
+- Keep raw data immutable.
+- Put reusable logic in `src/salaries_prediction/`.
+- Use notebooks for exploration, but not as the only implementation.
+- Centralize dataset settings in `confs/data_catalog.yaml`.
+- Never commit credentials or secrets.
+- Use the same preprocessing pipeline for training and inference.
+- Add tests for data, configuration, and pipeline behavior.
+- Use Git to trace code changes and the model registry to trace model changes.
 
 ## Useful commands
 
 | Goal | Command |
 | --- | --- |
-| Show the working-tree state | `git status` |
-| Compare unstaged changes | `git diff` |
-| Stage a file | `git add <file>` |
-| Stage all changes | `git add .` |
-| Commit staged changes | `git commit -m "docs(readme): add lab instructions"` |
-| Show recent commits | `git log --oneline` |
-| Create a branch | `git switch -c <branch-name>` |
-| Switch branches | `git switch <branch-name>` |
-| Push a branch | `git push -u origin <branch-name>` |
+| Synchronize dependencies | `uv sync` |
+| Activate the environment | `source .venv/bin/activate` |
+| Show repository state | `git status` |
+| Compare changes | `git diff` |
+| Run tests | `uv run pytest` |
+| Start the MLflow UI | `mlflow ui --backend-store-uri sqlite:///mlflow.db` |
