@@ -1,20 +1,6 @@
 # FORMATTERS
 
-.PHONY: format-imports format-sources precommit-format-all precommit-format
-
-# defaults pre-commit hooks
-HOOK ?= mypy
-
-format-imports: # Format the project imports.
-	uv run ruff check --fix --config pyproject.toml  src/ tests/
-
-# Format the project sources.
-format-sources:
-	uv run ruff format src/ tests/
-
-# Run all the formatters.
-formatters: format-imports format-sources
-
+.PHONY: precommit-format-all precommit-format
 
 
 # Run all pre-commit hooks (ruff, mypy, bandit, pydoclint, checkmake, gitleaks, ...).

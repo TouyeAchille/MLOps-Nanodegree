@@ -1,3 +1,9 @@
+---
+noteId: "20cfdfe0eca111f19c01fb2df8e42d9e"
+tags: []
+
+---
+
 # Lab 1 — Create a Git Repository for an MLOps Project
 
 In this practical, you create and configure the Git repository used throughout the training series.
