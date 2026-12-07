@@ -43,19 +43,11 @@ code --version
 ## 4. Clone the project
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
-cd MLOps-Nanodegree
-uv sync
+git clone https://github.com/TouyeAchille/salary_prediction.git
+cd salary_prediction
+Make installers ENV=local 
 source .venv/bin/activate
 code .
-```
-
-Create the main directories:
-
-```bash
-mkdir -p confs data/raw data/processed notebooks
-mkdir -p src/salaries_prediction/{commons,io,job}
-mkdir -p tests/{unit_tests,integration_tests,e2e_tests}
 ```
 
 Keep the virtual environment, generated notebooks, data files, and MLflow
@@ -120,7 +112,7 @@ The notebook must demonstrate the full sequence:
 
 ## 8. Ingest the raw data
 
-Create the raw-data directory and download or copy the source dataset.
+download or copy the source dataset. <a href='https://drive.google.com/file/d/1oi94gnQaAK7EM-hO4CC5GP7DV-S5UEoZ/view?usp=sharing'> data </a>
 
 
 ## 9. Explore the data
@@ -259,7 +251,6 @@ Example interface:
 datasets:
   adult:
     name: census_adult
-    source_url: https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data
     raw_path: data/raw/census.csv
     processed_path: data/processed/adult_cleaned.parquet
     delta_path: data/processed/salaries_delta
